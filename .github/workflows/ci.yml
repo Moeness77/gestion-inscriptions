@@ -21,16 +21,8 @@ jobs:
           extensions: mbstring, pdo_mysql, intl, zip, opcache
           coverage: xdebug
 
-      - name: Cache Composer dependencies
-        uses: actions/cache@v3
-        with:
-          path: vendor
-          key: ${{ runner.os }}-php-${{ hashFiles('**/composer.lock') }}
-          restore-keys: |
-            ${{ runner.os }}-php-
-
       - name: Install dependencies
-        run: composer install --prefer-dist --no-progress
+        run: composer update --prefer-dist --no-progress --ignore-platform-reqs
 
       - name: Run PHPUnit tests
         run: vendor/bin/phpunit
