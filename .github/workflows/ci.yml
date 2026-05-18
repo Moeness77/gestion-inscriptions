@@ -24,5 +24,8 @@ jobs:
       - name: Install dependencies
         run: composer update --prefer-dist --no-progress --ignore-platform-reqs
 
+      - name: Fix permissions
+        run: chmod +x vendor/bin/phpunit
+
       - name: Run PHPUnit tests
         run: vendor/bin/phpunit
